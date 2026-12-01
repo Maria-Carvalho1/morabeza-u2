@@ -74,12 +74,11 @@ def otimizar_tipos(df: pd.DataFrame) -> pd.DataFrame:
     """Converte colunas de texto repetitivo em category e reduz os inteiros."""
     # EXTENSÃO: astype("category") nas colunas de texto que se repetem (ilha, tipo, categoria,
     #           nome, produto_id) e pd.to_numeric(..., downcast="integer") em quantidade e preco_unitario.
-    df["ilha"] = df["ilha"].astype("category")
-    df["tipo"] = df["tipo"].astype("category")
-    df["categoria"] = df["categoria"].astype("category")
-
-    df["quantidade"] = pd.to_numeric(df["quantidade"], downcast="integer")
-    df["preco_unitario"] = pd.to_numeric(df["preco_unitario"], downcast="integer")
+    df = df.copy()
+    for c in ["ilha", "tipo", "categoria", "nome", "produto_id"]:
+        df[c] = df[c].astype("category")
+    for c in ["quantidade", "preco_unitario"]:
+        df[c] = pd.to_numeric(df[c], downcast="integer")
     return df
 
 
